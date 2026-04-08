@@ -1,0 +1,21 @@
+name: My First Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Use a Variable
+        env:
+          MY_MESSAGE: "Hello World!"
+        run: |
+          echo "Starting the deployment process..."
+          echo "The variable says: $MY_MESSAGE"
